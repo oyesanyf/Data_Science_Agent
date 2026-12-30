@@ -277,7 +277,5 @@ This comprehensive analysis includes data profiling, feature engineering, model 
             }
         ]
     }
-```
 
-This example demonstrates the UI Sink system's capabilities and can be used as a template for creating rich, user-friendly tool outputs.
-
+# This example demonstrates the UI Sink system's capabilities and can be used as a template for creating rich, user-friendly tool outputs.
