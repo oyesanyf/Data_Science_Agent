@@ -10,7 +10,7 @@ import os
 
 logger = logging.getLogger(__name__)
 
-def analyze_dataset_comprehensive(
+async def analyze_dataset_comprehensive(
     file_path: str,
     include_cleaning: str = "yes",
     target_column: str = "",
@@ -177,9 +177,9 @@ def analyze_dataset_comprehensive(
         if tool_context:
             try:
                 # Save detailed analysis
-                analysis_file = f"dataset_analysis_{int(time.time())}.json"
                 import json
                 import time
+                analysis_file = f"dataset_analysis_{int(time.time())}.json"
                 
                 analysis_data = {
                     "dataset_info": dataset_info,

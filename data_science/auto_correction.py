@@ -294,7 +294,7 @@ def auto_correct_common_errors(
     return False, result, None
 
 
-def safe_retry_with_correction(
+async def safe_retry_with_correction(
     tool_name: str,
     func,
     args: tuple,
@@ -307,18 +307,15 @@ def safe_retry_with_correction(
     Returns:
         (result, success, error_message)
     """
-    import asyncio
+    import inspect
     
     for attempt in range(max_retries + 1):
         try:
-            if asyncio.iscoroutinefunction(func):
-                import inspect
-                if inspect.iscoroutine(func(*args, **kwargs)):
-                    result = await func(*args, **kwargs)
-                else:
-                    result = func(*args, **kwargs)
+            call_res = func(*args, **kwargs)
+            if inspect.isawaitable(call_res):
+                result = await call_res
             else:
-                result = func(*args, **kwargs)
+                result = call_res
             
             return result, True, None
         except Exception as e:
