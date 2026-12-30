@@ -23,9 +23,7 @@ jobs:
         python-version: '3.12'
     
     - name: Install uv
-      run: |
-        curl -LsSf https://astral.sh/uv/install.sh | sh
-        echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+      uses: astral-sh/setup-uv@v5
     
     - name: Install dependencies
       run: |
@@ -59,9 +57,7 @@ jobs:
         python-version: ${{ matrix.python-version }}
     
     - name: Install uv
-      run: |
-        curl -LsSf https://astral.sh/uv/install.sh | sh
-      shell: bash
+      uses: astral-sh/setup-uv@v5
     
     - name: Install dependencies
       run: |
@@ -127,9 +123,7 @@ jobs:
         python-version: '3.12'
     
     - name: Install uv
-      run: |
-        curl -LsSf https://astral.sh/uv/install.sh | sh
-        echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+      uses: astral-sh/setup-uv@v5
     
     - name: Install dependencies
       run: |
@@ -163,9 +157,7 @@ jobs:
         python-version: '3.12'
     
     - name: Install uv
-      run: |
-        curl -LsSf https://astral.sh/uv/install.sh | sh
-        echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+      uses: astral-sh/setup-uv@v5
     
     - name: Install dependencies
       run: |
