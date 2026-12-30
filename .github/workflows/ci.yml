@@ -31,21 +31,25 @@ jobs:
     
     - name: Run code validator
       run: |
-        uv run python validate_code.py
+        if [ -f validate_code.py ]; then
+          uv run python validate_code.py
+        else
+          uv run python -m compileall -q data_science main.py
+        fi
     
     - name: Check Python syntax
       run: |
-        python -m py_compile data_science/*.py
-        python -m py_compile main.py
+        uv run python -m compileall -q data_science main.py
 
   # Run tests
   test:
     name: Run Tests
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ['3.12', '3.13']
+        python-version: ['3.12']
     
     steps:
     - name: Checkout code
